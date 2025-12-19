@@ -1,0 +1,29 @@
+ <h3>Agregar {{ this.name() }}</h3>
+    <h3>Power: {{ this.power() }}</h3>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nombre del personaje"
+      [value]="this.name()"
+      (change)="name.set($event.target.value)"
+    />
+    <input
+      type="number"
+      class="form-control mt-2"
+      placeholder="Poder"
+      [value]="this.power()"
+      (change)="updatePower(txtPower.value)"
+      #txtPower
+    />
+    <button
+      class="btn btn-primary mt-2"
+      (click)="
+        addCharacter({
+          id: 4,
+          name: name(),
+          power: power()
+        })
+      "
+    >
+      Agregar
+    </button>

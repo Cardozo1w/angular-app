@@ -1,0 +1,20 @@
+:host {
+  display: block;
+}
+
+nav {
+  display: flex;
+  background-color: #212121;
+  padding: 10px 30px;
+}
+
+nav a {
+  margin-left: 16px;
+  text-decoration: none;
+  color: white;
+  cursor: pointer;
+}
+
+nav a.active {
+  color: rgb(197, 126, 126);
+}

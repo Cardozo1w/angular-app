@@ -1,0 +1,47 @@
+<h1>Dragonball Page</h1>
+<hr />
+<section class="row">
+  <div class="col-12 col-sm-6">
+    <h3>Agregar {{ this.name() }}</h3>
+    <h3>Power: {{ this.power() }}</h3>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nombre del personaje"
+      [name]="this.name()"
+      (change)="name.set($event.target.value)"
+    />
+    <input
+      type="number"
+      class="form-control mt-2"
+      placeholder="Poder"
+      [value]="this.power()"
+      (change)="updatePower(txtPower.value)"
+      #txtPower
+    />
+    <button
+      class="btn btn-primary mt-2"
+      (click)="
+        addCharacter({
+          id: 4,
+          name: name(),
+          power: power()
+        })  
+      "
+    >
+      Agregar
+    </button>
+  </div>
+
+  <div class="col-12 col-sm-6">
+    <h3>Listado</h3>
+    <ol>
+      @for(character of characters(); track character.id) {
+      <li>
+        <span>{{ character.name }}</span> -
+        <strong [class.text-danger]="character.power > 9000">{{ character.power }}</strong>
+      </li>
+      }
+    </ol>
+  </div>
+</section>
